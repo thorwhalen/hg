@@ -51,7 +51,7 @@ Alias for field number 1
 
 Alias for field number 2
 
-### hg.frequent_itemsets.find_frequent_itemsets(transactions, , transaction_values=None, minimum_support=2)
+### hg.frequent_itemsets.find_frequent_itemsets(transactions, `*`, transaction_values=None, minimum_support=2)
 
 Find frequent itemsets in `transactions`, yielded as
 [`FrequentItemset`](#hg.frequent_itemsets.FrequentItemset) (`(items, support, value)`).

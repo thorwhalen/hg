@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "built_at": "2026-09-22T14:31:41Z",
+  "built_at": "2026-12-23T19:29:22Z",
   "package": {
     "name": "hg",
-    "version": "0.0.9",
+    "version": "0.0.10",
     "display_name": "hg",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "9ad945ebe3cd2b0097a4271e07880c11ae6830e7",
-    "short_commit": "9ad945e",
+    "commit": "40f6b60d3a571d2350c695907732c5abbca5ce0f",
+    "short_commit": "40f6b60",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/hg",
-    "commit_url": "https://github.com/thorwhalen/hg/commit/9ad945ebe3cd2b0097a4271e07880c11ae6830e7",
+    "commit_url": "https://github.com/thorwhalen/hg/commit/40f6b60d3a571d2350c695907732c5abbca5ce0f",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/hg",
-    "sha": "9ad945ebe3cd2b0097a4271e07880c11ae6830e7",
+    "sha": "40f6b60d3a571d2350c695907732c5abbca5ce0f",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "35740698358",
-    "run_url": "https://github.com/thorwhalen/hg/actions/runs/35740698358",
+    "run_id": "51418977990",
+    "run_url": "https://github.com/thorwhalen/hg/actions/runs/51418977990",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.12",
-    "sphinx": "9.1.0",
+    "epythet": "0.2.32",
+    "sphinx": "9.1.1",
     "docutils": "0.22.4",
-    "python": "3.12.14"
+    "python": "3.12.16"
   },
   "config": {
     "theme": "auto",
@@ -61,15 +61,13 @@
   "pypi": {
     "checked": true,
     "latest": "0.0.10",
-    "relation": "behind",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/hg && cd hg\ngit checkout 9ad945ebe3cd2b0097a4271e07880c11ae6830e7\npip install \"epythet==0.2.12\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/hg && cd hg\ngit checkout 40f6b60d3a571d2350c695907732c5abbca5ce0f\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.0.9) is behind the latest release on PyPI (0.0.10): `pip install hg` gives newer code than these docs describe."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

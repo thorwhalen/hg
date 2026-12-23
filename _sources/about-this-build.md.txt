@@ -5,19 +5,17 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-09-22 14:31 UTC** from commit <a href="https://github.com/thorwhalen/hg/commit/9ad945ebe3cd2b0097a4271e07880c11ae6830e7"><code>9ad945e</code></a> on branch <code>main</code>, for **hg 0.0.9** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 19:29 UTC** from commit <a href="https://github.com/thorwhalen/hg/commit/40f6b60d3a571d2350c695907732c5abbca5ce0f"><code>40f6b60</code></a> on branch <code>main</code>, for **hg 0.0.10** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.9) is behind the latest release on PyPI (0.0.10): `pip install hg` gives newer code than these docs describe.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/hg/commit/9ad945ebe3cd2b0097a4271e07880c11ae6830e7"><code>9ad945ebe3cd2b0097a4271e07880c11ae6830e7</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/hg/commit/40f6b60d3a571d2350c695907732c5abbca5ce0f"><code>40f6b60d3a571d2350c695907732c5abbca5ce0f</code></a> |
 | Branch | <code>main</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,18 +26,18 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>thorwhalen/hg</code> |
-| Run | <a href="https://github.com/thorwhalen/hg/actions/runs/35740698358">35740698358</a> |
+| Run | <a href="https://github.com/thorwhalen/hg/actions/runs/51418977990">51418977990</a> |
 | Ref | <code>refs/heads/main</code> |
-| Event commit | <code>9ad945ebe3cd2b0097a4271e07880c11ae6830e7</code> (in the history of the built commit) |
+| Event commit | <code>40f6b60d3a571d2350c695907732c5abbca5ce0f</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.12 |
-| Sphinx | 9.1.0 |
+| epythet | 0.2.32 |
+| Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
-| Python | 3.12.14 |
+| Python | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -55,14 +53,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/hg/0.0.10/">0.0.10</a>, newer than the documented version (0.0.9).
+Latest release: <a href="https://pypi.org/project/hg/0.0.10/">0.0.10</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/hg && cd hg
-git checkout 9ad945ebe3cd2b0097a4271e07880c11ae6830e7
-pip install "epythet==0.2.12"
+git checkout 40f6b60d3a571d2350c695907732c5abbca5ce0f
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

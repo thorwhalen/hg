@@ -35,7 +35,7 @@ C
 |---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | [`RemovedBlock`](#hg.duplicates.RemovedBlock)(removed_start, length, block_items) | A contiguous block that was removed as a duplicate.                                                                                      |
 
-### *class* hg.duplicates.BlockDeduplicator(, min_block_size=5, key=None)
+### *class* hg.duplicates.BlockDeduplicator(`*`, min_block_size=5, key=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -80,6 +80,16 @@ and subsequent occurrences of each block from ‘sequence’.
 [RemovedBlock(removed_start=2, length=2, block_items=['A', 'B'])]
 ```
 
+The largest blocks are removed first. What they leave of a smaller one is
+removed too when it still has `min_block_size` items.
+
+A block repeated back to back is kept once too, however often it repeats:
+
+```pycon
+>>> dedup.deduplicate_sequence(["A", "B", "A", "B", "A", "B", "C"])[0]
+['A', 'B', 'C']
+```
+
 ### *class* hg.duplicates.RemovedBlock(removed_start, length, block_items)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
@@ -89,10 +99,10 @@ A contiguous block that was removed as a duplicate.
 - `removed_start`: index (in the original sequence) where the removed
   occurrence began.
 - `length`: number of items in the block.
-- `block_items`: the actual items of the block (taken from the first,
-  retained, occurrence).
+- `block_items`: the actual items of the block (taken from its first
+  occurrence, whose items were kept or stand earlier still).
 
-### hg.duplicates.deduplicate_sequence(sequence, , min_block_size=5, key=None)
+### hg.duplicates.deduplicate_sequence(sequence, `*`, min_block_size=5, key=None)
 
 Functional facade over [`BlockDeduplicator`](#hg.duplicates.BlockDeduplicator): remove the largest
 repeated contiguous blocks from `sequence`, keeping the first occurrence.
