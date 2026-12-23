@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.5827815532684326,
-  "commit_message": "No removed block is below the minimum; what a larger block leaves of one goes too\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "d8366fe0f1500489f5c9db16e9923693eb2b64f1",
+  "collection_duration_seconds": 0.5692222118377686,
+  "commit_message": "Merge d8366fe0f1500489f5c9db16e9923693eb2b64f1 into 6eea3ac43330b966fc85a3f599e923398cb0f989",
+  "commit_sha": "04a05684b6514e76260e769fa2f37d199c2e3cb0",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T19:14:24.344208Z",
+  "timestamp": "2026-12-23T19:14:36.393233Z",
   "workflow_status": {}
 }
