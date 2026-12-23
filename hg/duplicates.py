@@ -173,6 +173,47 @@ class BlockDeduplicator:
         results.sort(key=lambda r: r["length"], reverse=True)
         return results
 
+    def _back_to_back_copies(self, item_keys, repeated_starts):
+        """
+        The later copies in every run of a block repeated back to back.
+
+        In such a run (``1 2 1 2 1 2``) a shifted block (``2 1 2``) also repeats, and is
+        longer than the real one (``1 2``), but its occurrences overlap each other.
+
+        :param item_keys:        The keyed sequence of items.
+        :param repeated_starts:  Per repeated block, all its start positions.
+        :return: ``(run_length, first_start, copies)`` per run, where ``run_length`` counts
+                 the items of all copies but the first, which starts at ``first_start``,
+                 and ``copies`` are the ``(start, length)`` of what to remove.
+        """
+        n = len(item_keys)
+        steps = {
+            (later - start, start)
+            for starts in repeated_starts
+            for start, later in zip(starts, starts[1:])
+        }
+        runs = []
+        seen_up_to = {}  # per period, the end of the last run
+        for period, start in sorted(steps):
+            if start < seen_up_to.get(period, 0):
+                continue  # in a run we have
+            end = start + period
+            while end < n and item_keys[end] == item_keys[end - period]:
+                end += 1
+            while start > 0 and item_keys[start - 1] == item_keys[start - 1 + period]:
+                start -= 1
+            seen_up_to[period] = end - period
+            length = ((end - start) // period - 1) * period
+            if length == 0 or end - start - period < self.min_block_size:
+                continue
+            # copies too small to be blocks are removed together
+            size = period if period >= self.min_block_size else length
+            copies = [
+                (i, size) for i in range(start + period, start + period + length, size)
+            ]
+            runs.append((length, start, copies))
+        return runs
+
     def deduplicate_sequence(self, sequence: Sequence):
         r"""
         Detect largest duplicate blocks, then remove the second
@@ -193,20 +234,39 @@ class BlockDeduplicator:
         >>> removed
         [RemovedBlock(removed_start=2, length=2, block_items=['A', 'B'])]
 
+        A block repeated back to back is kept once too, however often it repeats:
+
+        >>> dedup.deduplicate_sequence(["A", "B", "A", "B", "A", "B", "C"])[0]
+        ['A', 'B', 'C']
+
         """
         duplicates_info = self._detect_largest_duplicates(sequence)
+
+        # (size, first occurrence, what to remove), blocks and back-to-back runs of them
+        repeats = self._back_to_back_copies(
+            self._compute_keys(sequence),
+            [info["start_indices"] for info in duplicates_info],
+        )
+        for info in duplicates_info:
+            length = info["length"]
+            first_start, *others = sorted(info["start_indices"])
+            repeats.append(
+                (
+                    length,
+                    first_start,
+                    # what overlaps the first occurrence is in a run, not another copy
+                    [(i, length) for i in others if i >= first_start + length],
+                )
+            )
+        repeats.sort(key=lambda repeat: repeat[0], reverse=True)
 
         removed_indices = set()
         removed_blocks = []
 
-        # Remove duplicates in descending block size order
-        for info in duplicates_info:
-            length = info["length"]
-            starts = sorted(info["start_indices"])  # ascending for consistency
-
+        # Remove duplicates in descending size order
+        for _, first_start, copies in repeats:
             # Keep the first occurrence, remove subsequent ones
-            first_start = starts[0]
-            for other_start in starts[1:]:
+            for other_start, length in copies:
                 # Check if these items were already removed or not
                 overlap = any(
                     (idx in removed_indices)
@@ -220,7 +280,7 @@ class BlockDeduplicator:
                         RemovedBlock(
                             removed_start=other_start,
                             length=length,
-                            block_items=info["block_items"],
+                            block_items=sequence[first_start : first_start + length],
                         )
                     )
 
