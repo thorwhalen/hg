@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.5927927494049072,
-  "commit_message": "A block repeated back to back is kept once, however often it repeats\n\nIn 1 2 1 2 1 2 the shifted block 2 1 2 is longer than the real one and was removed\nfirst, which left 1 2 1. Runs of copies are now found as such, and an occurrence that\noverlaps the first one is no longer taken for another copy.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "866d9dd96a914badead889f1b087fd16e186785a",
+  "collection_duration_seconds": 0.5701406002044678,
+  "commit_message": "Merge 866d9dd96a914badead889f1b087fd16e186785a into 6eea3ac43330b966fc85a3f599e923398cb0f989",
+  "commit_sha": "213268b64199a0ca5439ce5fae62ec2ab83cf588",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -33,14 +33,14 @@
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-09-22T14:35:02Z",
+      "last_success_timestamp": "2026-12-23T18:54:41Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/thorwhalen/hg/actions/runs/35740961216",
+      "run_url": "https://github.com/thorwhalen/hg/actions/runs/51412030775",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T18:54:34.959149Z",
+  "timestamp": "2026-12-23T18:54:58.603234Z",
   "workflow_status": {}
 }
