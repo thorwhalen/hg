@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.7149286270141602,
+  "commit_message": "A block repeated back to back is kept once, however often it repeats (#4)\n\n* A block repeated back to back is kept once, however often it repeats\n\nIn 1 2 1 2 1 2 the shifted block 2 1 2 is longer than the real one and was removed\nfirst, which left 1 2 1. Runs of copies are now found as such, and an occurrence that\noverlaps the first one is no longer taken for another copy.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n* No removed block is below the minimum; what a larger block leaves of one goes too\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "40f6b60d3a571d2350c695907732c5abbca5ce0f",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 60,
+      "comment_lines_ratio": 0.09740259740259741,
+      "docs_lines": 173,
+      "empty_lines": 102,
+      "empty_lines_ratio": 0.16558441558441558,
+      "files_analyzed": 4,
+      "function_lines": 404,
+      "function_lines_ratio": 0.6558441558441559,
+      "mean_lines_per_function": 31.076923076923077,
+      "num_classes": 3,
+      "num_functions": 13,
+      "pypi_version": "0.0.10",
+      "total_lines": 616
+    },
+    "wily": {
+      "cyclomatic_avg": 4.414634146341464,
+      "files_analyzed": 7,
+      "maintainability_index": 66.58046125399075,
+      "total_loc": 922
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T19:14:44Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/thorwhalen/hg/actions/runs/51416086178",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T19:28:53.744952Z",
+  "workflow_status": {}
+}
