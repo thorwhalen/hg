@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T19:28:53.744952Z
+timestamp,2026-12-23T19:28:55.818119Z
 commit_sha,40f6b60d3a571d2350c695907732c5abbca5ce0f
 commit_message,"A block repeated back to back is kept once, however often it repeats (#4)
 
@@ -47,4 +47,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.7149286270141602
+collection_duration_seconds,0.5945687294006348
