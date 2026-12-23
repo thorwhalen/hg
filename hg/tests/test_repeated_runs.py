@@ -51,6 +51,27 @@ def test_copies_smaller_than_a_block_are_removed_together():
     assert _dedupe([0] * 20, size=5)[0] == _dedupe([0] * 6, size=5)[0] == [0]
 
 
+def test_no_block_is_smaller_than_asked_for():
+    part = ["head", "about", "contact", ""]
+    deduped, removed = _dedupe([*part * 3, "hello"], size=5)
+    assert deduped == [*part, "hello"]
+    assert removed == [RemovedBlock(4, 8, part * 2)]
+    deduped, removed = _dedupe([*part * 2, *part[:3], "hello"], size=5)
+    assert deduped == [*part, "hello"]
+    assert removed == [RemovedBlock(4, 7, part + part[:3])]
+
+
+@pytest.mark.parametrize("gaps", itertools.product(range(4), repeat=3))
+def test_a_menu_is_kept_once_whatever_the_blank_lines_after_it(gaps):
+    menu = ["home", "about", "contact"]
+    text = [line for gap in gaps for line in [*menu, *[""] * gap]]
+    assert _dedupe([*text, "hello"])[0].count("home") == 1
+
+
+def test_a_run_reaches_back_before_the_first_repeated_block():
+    assert _dedupe([0, 0, 0, 1, 0, 0, 0, 1])[0] == [0, 1]
+
+
 def test_a_large_block_with_a_run_in_it_is_removed_whole():
     block = [5, 1, 2, 1, 2, 1, 2, 6]
     assert _dedupe([*block, 9, *block])[0] == [5, 1, 2, 6, 9]
@@ -64,6 +85,7 @@ def test_nothing_is_lost_and_what_is_removed_was_there_before(size):
             deduped, removed = _dedupe(sequence, size)
             gone = {i for b in removed for i in range(b.removed_start, b.removed_start + b.length)}
             assert len(gone) == sum(b.length for b in removed)
+            assert all(b.length >= size for b in removed)
             assert deduped == [x for i, x in enumerate(sequence) if i not in gone]
             assert set(deduped) == set(sequence)
             for b in removed:

@@ -35,13 +35,27 @@ class RemovedBlock:
     - ``removed_start``: index (in the original sequence) where the removed
       occurrence began.
     - ``length``: number of items in the block.
-    - ``block_items``: the actual items of the block (taken from the first,
-      retained, occurrence).
+    - ``block_items``: the actual items of the block (taken from its first
+      occurrence, whose items were kept or stand earlier still).
     """
 
     removed_start: int
     length: int
     block_items: list
+
+
+def _spans_outside(removed, start, end):
+    """The ``(start, length)`` of the stretches of ``start:end`` that are not removed.
+
+    >>> list(_spans_outside({3, 4}, 1, 8))
+    [(1, 2), (5, 3)]
+    """
+    begin = start
+    for i in range(start, end + 1):
+        if i == end or i in removed:
+            if i > begin:
+                yield begin, i - begin
+            begin = i + 1
 
 
 class BlockDeduplicator:
@@ -183,8 +197,8 @@ class BlockDeduplicator:
         :param item_keys:        The keyed sequence of items.
         :param repeated_starts:  Per repeated block, all its start positions.
         :return: ``(run_length, first_start, copies)`` per run, where ``run_length`` counts
-                 the items of all copies but the first, which starts at ``first_start``,
-                 and ``copies`` are the ``(start, length)`` of what to remove.
+                 the items to remove, ``first_start`` is where the first copy starts, and
+                 ``copies`` are the ``(start, length)`` of what to remove.
         """
         n = len(item_keys)
         steps = {
@@ -203,11 +217,12 @@ class BlockDeduplicator:
             while start > 0 and item_keys[start - 1] == item_keys[start - 1 + period]:
                 start -= 1
             seen_up_to[period] = end - period
-            length = ((end - start) // period - 1) * period
-            if length == 0 or end - start - period < self.min_block_size:
+            length = end - start - period
+            if length < self.min_block_size:
                 continue
-            # copies too small to be blocks are removed together
-            size = period if period >= self.min_block_size else length
+            size = length  # copies too small to be blocks are removed together
+            if period >= self.min_block_size:
+                size, length = period, length // period * period
             copies = [
                 (i, size) for i in range(start + period, start + period + length, size)
             ]
@@ -233,6 +248,9 @@ class BlockDeduplicator:
         ['A', 'B', 'C']
         >>> removed
         [RemovedBlock(removed_start=2, length=2, block_items=['A', 'B'])]
+
+        The largest blocks are removed first. What they leave of a smaller one is
+        removed too when it still has ``min_block_size`` items.
 
         A block repeated back to back is kept once too, however often it repeats:
 
@@ -266,21 +284,20 @@ class BlockDeduplicator:
         # Remove duplicates in descending size order
         for _, first_start, copies in repeats:
             # Keep the first occurrence, remove subsequent ones
-            for other_start, length in copies:
-                # Check if these items were already removed or not
-                overlap = any(
-                    (idx in removed_indices)
-                    for idx in range(other_start, other_start + length)
-                )
-                if not overlap:
-                    # Remove them
-                    for idx in range(other_start, other_start + length):
-                        removed_indices.add(idx)
+            for copy_start, copy_length in copies:
+                # what is left of it, where a larger block already took some items
+                for start, length in _spans_outside(
+                    removed_indices, copy_start, copy_start + copy_length
+                ):
+                    if length < self.min_block_size:
+                        continue
+                    removed_indices.update(range(start, start + length))
+                    offset = first_start + start - copy_start
                     removed_blocks.append(
                         RemovedBlock(
-                            removed_start=other_start,
+                            removed_start=start,
                             length=length,
-                            block_items=sequence[first_start : first_start + length],
+                            block_items=sequence[offset : offset + length],
                         )
                     )
 
